@@ -30,12 +30,12 @@ def to_minutes(time_str):
 
 def calculate_nda(sign_on_str, sign_off_str):
     """
-    Calculate NDA category and amount based on business rules.
+    Calculate NDA category and amount based on business rules for Train Operations.
     Rules:
-    N4 (175): Sign Off [01:00-06:00] OR Sign On [01:00-02:00]
-    N3 (140): Sign Off [00:01-00:59] OR Sign On [02:01-03:00]
-    N2 (120): Sign Off [23:01-23:59] OR Sign On [03:01-04:00]
-    N1 (90):  Sign Off [22:00-22:59] OR Sign On [04:01-05:00]
+    N4 (175 INR): Sign Off [01:01-06:00] or Sign On [01:00-01:59]
+    N3 (140 INR): Sign Off [00:01-01:00] or Sign On [02:00-02:59]
+    N2 (120 INR): Sign Off [23:01-00:00] or Sign On [03:00-03:59]
+    N1 (90 INR):  Sign Off [22:01-23:00] or Sign On [04:00-04:59]
     """
     on_m = to_minutes(sign_on_str)
     off_m = to_minutes(sign_off_str)
@@ -49,16 +49,16 @@ def calculate_nda(sign_on_str, sign_off_str):
     if off_m == 0 and on_m > 720:  # 12:00 = 720 mins
         off_m = 1440
 
-    # Define Categories
+    # Define Categories based on new rules
     categories = [
         {'name': 'N4', 'value': 175, 
-         'off_range': (60, 360), 'on_range': (60, 120)},   # 01:00-06:00, 01:00-02:00
+         'off_range': (61, 360), 'on_range': (60, 119)},   # 01:01-06:00, 01:00-01:59
         {'name': 'N3', 'value': 140, 
-         'off_range': (0, 59), 'on_range': (121, 180)},    # 00:00-00:59, 02:01-03:00
+         'off_range': (1, 60), 'on_range': (120, 179)},    # 00:01-01:00, 02:00-02:59
         {'name': 'N2', 'value': 120, 
-         'off_range': (1380, 1439), 'on_range': (181, 240)}, # 23:00-23:59, 03:01-04:00
+         'off_range': (1381, 1440), 'on_range': (180, 239)}, # 23:01-00:00, 03:00-03:59
         {'name': 'N1', 'value': 90, 
-         'off_range': (1320, 1379), 'on_range': (241, 300)}  # 22:00-22:59, 04:01-05:00
+         'off_range': (1321, 1380), 'on_range': (240, 299)}  # 22:01-23:00, 04:00-04:59
     ]
 
     best_cat = None
@@ -68,10 +68,6 @@ def calculate_nda(sign_on_str, sign_off_str):
         # Check Sign Off
         off_match = cat['off_range'][0] <= off_m <= cat['off_range'][1]
         
-        # Explicit check for 1440 (00:00 after midnight wrap) in N3
-        if cat['name'] == 'N3' and off_m == 1440:
-            off_match = True
-            
         # Check Sign On
         on_match = cat['on_range'][0] <= on_m <= cat['on_range'][1]
         
