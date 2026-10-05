@@ -32,7 +32,7 @@ def calculate_nda(sign_on_str, sign_off_str):
     """
     Calculate NDA category and amount based on business rules for Train Operations.
     Rules:
-    N4 (175 INR): Sign Off [01:01-06:00] or Sign On [01:00-01:59]
+    N4 (175 INR): Sign Off [01:01-08:00] or Sign On [01:00-01:59]
     N3 (140 INR): Sign Off [00:01-01:00] or Sign On [02:00-02:59]
     N2 (120 INR): Sign Off [23:01-00:00] or Sign On [03:00-03:59]
     N1 (90 INR):  Sign Off [22:01-23:00] or Sign On [04:00-04:59]
@@ -52,7 +52,7 @@ def calculate_nda(sign_on_str, sign_off_str):
     # Define Categories based on new rules
     categories = [
         {'name': 'N4', 'value': 175, 
-         'off_range': (61, 360), 'on_range': (60, 119)},   # 01:01-06:00, 01:00-01:59
+         'off_range': (61, 480), 'on_range': (60, 119)},   # 01:01-08:00, 01:00-01:59
         {'name': 'N3', 'value': 140, 
          'off_range': (1, 60), 'on_range': (120, 179)},    # 00:01-01:00, 02:00-02:59
         {'name': 'N2', 'value': 120, 
