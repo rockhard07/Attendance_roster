@@ -13,6 +13,8 @@ import warnings
 warnings.filterwarnings('ignore')
 
 
+# [FEATURE DISABLED - REACTIVATE WHEN NEEDED]
+# The Excel Consolidator is currently disabled to keep only core conversion & NDA features.
 class ExcelConsolidator:
     """Consolidate PDF attendance data into Excel files with year-wise sheets"""
     

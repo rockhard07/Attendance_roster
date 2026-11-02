@@ -90,6 +90,8 @@ def load_employee_details(department=None):
         return None
 
 
+# [FEATURE DISABLED - REACTIVATE WHEN NEEDED]
+# The Attendance Analyzer is currently disabled to keep only core conversion & NDA features.
 class AttendanceAnalyzer:
     """Analyze attendance data and generate insights"""
     

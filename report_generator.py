@@ -12,6 +12,8 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 
+# [FEATURE DISABLED - REACTIVATE WHEN NEEDED]
+# The roster report generator is currently disabled to keep only core conversion & NDA features.
 class TrainOperationsRosterReportGenerator:
     """
     Generate analysis reports from extracted Train Operations Roster data
